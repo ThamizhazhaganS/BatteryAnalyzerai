@@ -1,0 +1,96 @@
+/* Tabs */
+.tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    background: var(--card-bg);
+    color: var(--primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Charger Options */
+.charger-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.charger-option {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.charger-option:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.charger-option.selected {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+.charger-option span {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.charger-option small {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Utils */
+.hidden {
+    display: none !important;
+}
+
+/* Charge Button Style specific */
+.charge-btn {
+    background: linear-gradient(135deg, var(--accent), #0066ff);
+    margin-top: 1rem;
+}
+
+.charge-btn:hover {
+    box-shadow: 0 5px 20px rgba(0, 204, 255, 0.4);
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BatteryAI Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="background-globes"></div>
+
+    <div class="container">
+        <header>
+            <h1>Battery<span class="highlight">AI</span></h1>
+            <p>Next-Gen Power Usage Prediction</p>
+        </header>
+
+        <main>
+            <!-- Status Card -->
+            <section class="card status-card">
+                <div class="battery-visual">
+                    <div class="battery-outer">
+                        <div class="battery-level" id="battery-level-bar" style="width: 42%;"></div>
+                    </div>
+                    <span id="battery-percentage">42%</span>
+                </div>
+                <div class="status-info">
+                    <p class="label">Estimated Time Remaining</p>
+                    <h2 id="time-remaining">Calculating...</h2>
+                    <p class="sub-label">Analyzing usage patterns...</p>
+                </div>
+                <!-- New Visual -->
+                <div class="shutdown-visual hidden" id="shutdown-visual-container">
+                    <canvas id="shutdown-clock" width="140" height="140"></canvas>
+                    <div class="clock-label">
+                        <span>Now</span>
+                        <span id="end-time-display">End</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prediction Interface -->
+            <div class="grid-layout">
+                <section class="card control-panel">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="drain-tab">Drain Predictor</button>
+                        <button class="tab-btn" data-tab="charge-tab">Charge Simulator</button>
+                    </div>
+
+                    <!-- DRAIN TAB -->
+                    <div id="drain-tab" class="tab-content active">
+                        <h3>Simulate Usage</h3>
+                        <div class="input-group">
+                            <label for="app-select">Application</label>
+                            <select id="app-select">
+                                <option value="Instagram">Instagram</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="Browser">Browser</option>
+                                <option value="Gaming">Gaming (High Load)</option>
+                                <option value="Music">Music (Low Load)</option>
+                                <option value="Standby">Standby</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label>Duration</label>
+                                <span id="duration-val">60 min</span>
+                            </div>
+                            <input type="range" id="duration-slider" min="5" max="240" value="60" step="5">
+                        </div>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label>Screen Brightness</label>
+                                <span id="brightness-val">50%</span>
+                            </div>
+                            <input type="range" id="brightness-slider" min="0" max="100" value="50">
+                        </div>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label>Background Load</label>
+                                <span id="bg-val">Low</span>
+                            </div>
+                            <input type="range" id="bg-slider" min="0" max="10" value="3">
+                        </div>
+                        <button id="predict-btn">Analyze Drain</button>
+                    </div>
+
+                    <!-- CHARGE TAB -->
+                    <div id="charge-tab" class="tab-content">
+                        <h3>Smart Charge</h3>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label>Current Battery</label>
+                                <span id="current-charge-val">42%</span>
+                            </div>
+                            <input type="range" id="current-charge-slider" min="0" max="99" value="42">
+                        </div>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label>Target Percentage</label>
+                                <span id="target-charge-val">100%</span>
+                            </div>
+                            <input type="range" id="target-charge-slider" min="1" max="100" value="100">
+                        </div>
+                        <div class="input-group">
+                            <label>Charger Type</label>
+                            <div class="charger-options">
+                                <div class="charger-option" data-watts="5">
+                                    <span>Standard</span>
+                                    <small>5W</small>
+                                </div>
+                                <div class="charger-option selected" data-watts="20">
+                                    <span>Fast</span>
+                                    <small>20W</small>
+                                </div>
+                                <div class="charger-option" data-watts="65">
+                                    <span>Super</span>
+                                    <small>65W</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="charge-btn" class="charge-btn">Estimate Charge Time</button>
+                    </div>
+                </section>
+
+                <section class="card result-panel">
+                    <h3 id="result-title">Impact Prediction</h3>
+                    <div class="result-circle-container">
+                        <svg class="progress-ring" width="160" height="160">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12"
+                                fill="transparent" r="70" cx="80" cy="80" />
+                            <circle class="progress-ring__circle" id="drain-circle" stroke="#00ff88" stroke-width="12"
+                                fill="transparent" r="70" cx="80" cy="80" />
+                        </svg>
+
+                        <!-- Drain Result -->
+                        <div id="drain-result-container" class="result-text">
+                            <span id="drain-result">0%</span>
+                            <small>Drain</small>
+                        </div>
+
+                        <!-- Charge Result (Hidden by default) -->
+                        <div id="charge-result-container" class="result-text hidden">
+                            <span id="charge-result">0m</span>
+                            <small>Time</small>
+                        </div>
+                    </div>
+                    <p id="prediction-msg" class="prediction-message">Adjust settings to see battery impact.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
